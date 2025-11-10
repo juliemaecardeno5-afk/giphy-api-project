@@ -1,0 +1,531 @@
+/* GIPHY-Inspired Professional Design */
+:root {
+    --giphy-purple: #663399;
+    --giphy-dark: #0f0f23;
+    --giphy-blue: #00ccff;
+    --giphy-pink: #ff66cc;
+    --giphy-green: #00ff99;
+    --giphy-gray: #1a1a2e;
+    --giphy-light: #2d2d44;
+    --giphy-text: #ffffff;
+    --giphy-text-secondary: #b8b8d6;
+    --giphy-border: #3d3d5c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--giphy-dark);
+    color: var(--giphy-text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* GIPHY Header */
+.giphy-header {
+    background: var(--giphy-gray);
+    border-bottom: 1px solid var(--giphy-border);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.giphy-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--giphy-text);
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.giphy-logo-icon {
+    background: linear-gradient(45deg, var(--giphy-blue), var(--giphy-pink));
+    padding: 0.5rem;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Navigation */
+.giphy-nav {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-link {
+    color: var(--giphy-text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--giphy-text);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(45deg, var(--giphy-blue), var(--giphy-pink));
+    border-radius: 2px;
+}
+
+/* User Menu */
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-welcome {
+    color: var(--giphy-text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--giphy-blue), var(--giphy-pink));
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 204, 255, 0.3);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--giphy-border);
+    color: var(--giphy-text);
+}
+
+.btn-outline:hover {
+    border-color: var(--giphy-blue);
+    background: rgba(0, 204, 255, 0.1);
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+}
+
+/* Main Content */
+.docs-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Hero Section */
+.docs-hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, var(--giphy-gray), var(--giphy-dark));
+    border-radius: 20px;
+    margin-bottom: 3rem;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    background: linear-gradient(45deg, var(--giphy-blue), var(--giphy-pink), var(--giphy-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    font-weight: 800;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--giphy-text-secondary);
+    margin-bottom: 2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.api-key-box {
+    background: var(--giphy-light);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin: 2rem auto;
+    max-width: 600px;
+    border: 1px solid var(--giphy-border);
+}
+
+.api-key {
+    font-family: 'Courier New', monospace;
+    color: var(--giphy-green);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* Features Grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.feature-card {
+    background: var(--giphy-gray);
+    border: 1px solid var(--giphy-border);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    border-color: var(--giphy-blue);
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(45deg, var(--giphy-blue), var(--giphy-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.feature-title {
+    font-size: 1.3rem;
+    color: var(--giphy-text);
+    margin-bottom: 1rem;
+}
+
+.feature-description {
+    color: var(--giphy-text-secondary);
+    line-height: 1.6;
+}
+
+/* Documentation Sections */
+.docs-section {
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    font-size: 2rem;
+    color: var(--giphy-text);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--giphy-border);
+}
+
+/* Demo Grid */
+.demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.demo-gif {
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.demo-gif:hover {
+    transform: scale(1.05);
+}
+
+.demo-gif img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.gif-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 0.5rem;
+}
+
+.demo-gif:hover .gif-overlay {
+    opacity: 1;
+}
+
+.action-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    padding: 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--giphy-dark);
+    font-size: 0.8rem;
+    margin: 0.2rem;
+}
+
+.action-btn:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+.action-btn.favorite.active {
+    background: var(--giphy-pink);
+    color: white;
+}
+
+.action-btn.download:hover {
+    background: var(--giphy-green);
+    color: white;
+}
+
+/* Auth Forms */
+.auth-container {
+    max-width: 400px;
+    margin: 2rem auto;
+    background: var(--giphy-gray);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.auth-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--giphy-text);
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--giphy-border);
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: var(--giphy-light);
+    color: var(--giphy-text);
+}
+
+.auth-form input:focus {
+    outline: none;
+    border-color: var(--giphy-blue);
+    background: var(--giphy-dark);
+    box-shadow: 0 0 0 3px rgba(0, 204, 255, 0.1);
+}
+
+/* Try It Section */
+.try-it-section {
+    background: var(--giphy-light);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem 0;
+}
+
+.try-it-form {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-label {
+    color: var(--giphy-text-secondary);
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.form-input {
+    background: var(--giphy-dark);
+    border: 1px solid var(--giphy-border);
+    border-radius: 6px;
+    padding: 0.75rem;
+    color: var(--giphy-text);
+    font-family: 'Segoe UI', sans-serif;
+    transition: border-color 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--giphy-blue);
+}
+
+/* Loading Animation */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem;
+    grid-column: 1 / -1;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid var(--giphy-border);
+    border-top: 4px solid var(--giphy-blue);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Error Messages */
+.error {
+    background: rgba(245, 101, 101, 0.1);
+    color: var(--giphy-pink);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(245, 101, 101, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    
+    .giphy-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .docs-content {
+        padding: 1rem;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .demo-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+    
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Utility Classes */
+.text-gradient {
+    background: linear-gradient(45deg, var(--giphy-blue), var(--giphy-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.code {
+    background: var(--giphy-light);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    color: var(--giphy-green);
+}
+
+/* Alert Boxes */
+.alert {
+    background: var(--giphy-light);
+    border: 1px solid var(--giphy-border);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.alert-info {
+    border-left: 4px solid var(--giphy-blue);
+}
+
+.alert-success {
+    border-left: 4px solid var(--giphy-green);
+}
+
+.alert-warning {
+    border-left: 4px solid var(--giphy-pink);
+}
